@@ -1,8 +1,3 @@
-/**
- * Копирование текста в буфер обмена.
- * Сначала пробуем современный Clipboard API (нужен https),
- * затем — классический способ через скрытое поле (работает и на http).
- */
 export async function copyText(text: string): Promise<boolean> {
   try {
     if (typeof navigator !== "undefined" && navigator.clipboard && window.isSecureContext) {
@@ -10,11 +5,14 @@ export async function copyText(text: string): Promise<boolean> {
       return true;
     }
   } catch {
-    // доступа к Clipboard API нет — переходим к запасному способу
+    // Local files and embedded previews may not have clipboard permission.
   }
 
+  const area = document.createElement("textarea");
+  const active = document.activeElement;
+  const selection = document.getSelection();
+  const previousRange = selection?.rangeCount ? selection.getRangeAt(0) : null;
   try {
-    const area = document.createElement("textarea");
     area.value = text;
     area.setAttribute("readonly", "");
     area.style.position = "fixed";
@@ -23,20 +21,17 @@ export async function copyText(text: string): Promise<boolean> {
     area.style.opacity = "0";
     document.body.appendChild(area);
 
-    const selection = document.getSelection();
-    const previousRange =
-      selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
-
     area.select();
-    const copied = document.execCommand("copy");
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
     area.remove();
+    if (active instanceof HTMLElement) active.focus({ preventScroll: true });
 
     if (previousRange && selection) {
       selection.removeAllRanges();
       selection.addRange(previousRange);
     }
-    return copied;
-  } catch {
-    return false;
   }
 }

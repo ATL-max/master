@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useState, type RefObject } from "react";
+import { copyText } from "./clipboard";
 
 /** Однократно сообщает, что элемент появился во вьюпорте. */
 export function useInView<T extends HTMLElement>(ref: RefObject<T | null>, threshold = 0.2) {
@@ -14,7 +15,7 @@ export function useInView<T extends HTMLElement>(ref: RefObject<T | null>, thres
     const io = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (entry?.isIntersecting) {
+        if (entry?.isIntersecting && entry.intersectionRatio >= threshold) {
           setInView(true);
           io.disconnect();
         }
@@ -78,19 +79,15 @@ export function useLockBody(locked: boolean) {
   }, [locked]);
 }
 
-/** Закрытие по Esc. */
-export function useEscape(enabled: boolean, onEscape: () => void) {
-  const handler = useRef(onEscape);
-  handler.current = onEscape;
+export function useCopy() {
+  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
-    if (!enabled) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") handler.current();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [enabled]);
+    if (status === "idle") return;
+    const timer = window.setTimeout(() => setStatus("idle"), 2400);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  const copy = async (text: string) => setStatus((await copyText(text)) ? "copied" : "failed");
+  return { status, copy };
 }
-
-

@@ -18,7 +18,15 @@ function base(props: IconProps) {
 export function Waves(props: IconProps) {
   return (
     <svg {...base(props)}>
-      <path d="M6.5 8.6a3.6 3.6 0 0 1 0 6.8M6.5 5.6a6.8 6.8 0 0 1 0 12.8M9.8 2.6a9.8 9.8 0 0 1 0 18.8" />
+      <path d="M4 9q2 3 0 6m4-8q3 5 0 10m4-12q4 7 0 14m4-16q5 9 0 18" />
+    </svg>
+  );
+}
+
+export function ArrowRight(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path strokeWidth="2.2" d="M2 12h19m-7-7 7 7-7 7" />
     </svg>
   );
 }
@@ -26,12 +34,23 @@ export function Waves(props: IconProps) {
 export function ArrowUpRight(props: IconProps) {
   return (
     <svg {...base(props)}>
-      <path d="M7 17 17 7M9 7h8v8" />
+      <path d="M5 19 19 5M7 5h12v12" />
     </svg>
   );
 }
 
-
+export function CalculatorIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="3.5" y="1.5" width="17" height="21" rx="1.8" />
+      <path fill="currentColor" stroke="none" d="M6.5 4.5h11v4h-11z" />
+      <path
+        strokeWidth="2"
+        d="M7.5 12h.1m4.4 0h.1m4.4 0h.1m-9.1 3.5h.1m4.4 0h.1m4.4 0h.1M7.5 19h.1m4.4 0h.1m4.4 0h.1"
+      />
+    </svg>
+  );
+}
 
 export function Check(props: IconProps) {
   return (
@@ -60,15 +79,15 @@ export function Close(props: IconProps) {
 export function Menu(props: IconProps) {
   return (
     <svg {...base(props)}>
-      <path d="M4 8h16M4 16h16" />
+      <path strokeWidth="2.2" d="M3 5h18M3 12h18M3 19h18" />
     </svg>
   );
 }
 
 export function Phone(props: IconProps) {
   return (
-    <svg {...base(props)}>
-      <path d="M6.5 3.5h3l1.5 4-2 1.5a12.2 12.2 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z" />
+    <svg {...base(props)} fill="currentColor" stroke="none">
+      <path d="M2.2 4.5 4.9 2a1.8 1.8 0 0 1 2.7.2l3 4.4c.5.7.4 1.7-.2 2.3l-2 2c1.4 2.2 3.1 3.9 5.3 5.2l2-2c.6-.6 1.5-.7 2.2-.2l4.2 2.8c1 .6 1 2 .3 2.8l-2.6 2.6c-1.4 1.3-6.3.7-12.6-5.6S.8 6 2.2 4.5Z" />
     </svg>
   );
 }
@@ -84,8 +103,8 @@ export function Mail(props: IconProps) {
 
 export function Send(props: IconProps) {
   return (
-    <svg {...base(props)}>
-      <path d="M21 3 3 10.5l7 2.6 2.6 7L21 3ZM10 13.1 14.4 8.7" />
+    <svg {...base(props)} fill="currentColor" stroke="none">
+      <path d="M1.6 10.6 20.7 3c1.3-.5 2 .2 1.7 1.8l-3.1 15c-.3 1.2-1 1.4-2 .8L12 16.7l-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.5L18.7 5.4c.5-.4-.1-.6-.6-.3L6.2 12.6l-4.6-1.5q-.8-.3 0-.5Z" />
     </svg>
   );
 }
@@ -126,107 +145,15 @@ export function Lock(props: IconProps) {
   );
 }
 
-export function Monitor(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <rect x="3" y="4.5" width="18" height="12.5" rx="2.2" />
-      <path d="M8.5 20.5h7M12 17v3.5" />
-    </svg>
-  );
-}
-
-export function CardIcon(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <rect x="2.6" y="5.4" width="18.8" height="13.2" rx="2.6" />
-      <path d="M6.4 15h5M6.4 11.6h2.8M14.2 10.6h4M14.2 14h4" />
-    </svg>
-  );
-}
-
-export function Pen(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="m4 20 1-4.6L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20Z" />
-      <path d="m14.5 6 3 3" />
-    </svg>
-  );
-}
-
-export function Printer(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
-      <rect x="7" y="14" width="10" height="7" rx="1.2" />
-    </svg>
-  );
-}
-
-export function Signboard(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <rect x="5" y="3.5" width="14" height="9" rx="1.6" />
-      <path d="M12 12.5V20M8.5 20h7" />
-    </svg>
-  );
-}
-
-export function Spark(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" />
-    </svg>
-  );
-}
-
-
-
-export function Layers(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="m12 4 8.5 4.5L12 13 3.5 8.5 12 4Z" />
-      <path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5" />
-    </svg>
-  );
-}
-
-export function Poster(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <rect x="4.5" y="3" width="15" height="18" rx="2" />
-      <rect x="7.8" y="6.5" width="8.4" height="6" rx="0.8" />
-      <path d="M7.8 16h8.4M7.8 18.5h5" />
-    </svg>
-  );
-}
-
-export function Banner(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <circle cx="6.2" cy="8.2" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="17.8" cy="8.2" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="6.2" cy="15.8" r="0.8" fill="currentColor" stroke="none" />
-      <circle cx="17.8" cy="15.8" r="0.8" fill="currentColor" stroke="none" />
-      <path d="M8.5 12h7" />
-    </svg>
-  );
-}
-
-export function UvLamp(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M4 15.5h16l-1.6 4H5.6l-1.6-4Z" />
-      <path d="M12 3.5v4M6.5 6l2.5 2.5M17.5 6 15 8.5M9 11.5h6" />
-    </svg>
-  );
-}
-
 export function WhatsApp(props: IconProps) {
   return (
     <svg {...base(props)}>
-      <path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z" />
-      <path d="M8.8 8.4c.2-.4.4-.4.6-.4h.4c.2 0 .3 0 .5.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.2.2-.2.3-.1.5.4.8 1 1.4 1.8 1.8.2.1.4.1.5-.1l.5-.5c.2-.2.3-.2.5-.1l1.5.7c.3.1.4.3.4.5v.4c0 .2-.1.5-.4.6-.6.2-1.4.3-2.5-.2a8.7 8.7 0 0 1-2.8-1.8 8.2 8.2 0 0 1-1.7-2.6c-.5-1-.4-1.9-.2-2.4Z" />
+      <path d="M12 2a10 10 0 0 0-8.7 15L2 22l5-1.3A10 10 0 1 0 12 2Z" strokeWidth="2" />
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M7 7.6c.6-.8 1.1-.8 1.6-.8h.5q.5 0 .8.7l1 2.2c.1.4 0 .6-.2.9l-.9 1c.9 1.7 2.1 2.8 3.8 3.4l1-1.3c.2-.3.5-.4.9-.2l2.4 1.1c.3.2.4.5.2 1.2-.2 1.2-1.6 2.1-3.3 1.9-2-.3-4-1.5-5.5-3.1-2.3-2.3-3.9-5-2.3-7Z"
+      />
     </svg>
   );
 }

@@ -1,40 +1,60 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import VariantOne from "@/VariantOne";
-import type { CaseItem } from "@/data/content";
-import {
-  DEFAULT_STATE,
-  stateForServices,
-  type CalcState,
-  type ServiceKey,
-} from "@/data/pricing";
-import type { OrderDraft, SiteProps } from "@/lib/variant";
+import { About } from "@/components/About";
+import { Calculator } from "@/components/Calculator";
+import { Contact } from "@/components/Contact";
+import { Faq } from "@/components/Faq";
+import { Footer } from "@/components/Footer";
+import { Header, MobileBar } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { NfcSection } from "@/components/NfcSection";
+import { PrintSection } from "@/components/PrintSection";
+import { Services } from "@/components/Services";
+import { Works } from "@/components/Works";
+import { DEFAULT_STATE, stateForServices, type ServiceKey } from "@/data/pricing";
 
-/**
- * Точка входа сайта мастерской рекламы «А-Принт».
- */
 export default function App() {
-  const [calcState, setCalcState] = useState<CalcState>(DEFAULT_STATE);
-  const [order, setOrder] = useState<OrderDraft | null>(null);
-
-  /** Клик «Рассчитать» в карточке услуги: включаем только её. */
+  const [calcState, setCalcState] = useState(DEFAULT_STATE);
+  const [order, setOrder] = useState<{ text: string } | null>(null);
   const pickService = (key: ServiceKey) => setCalcState(stateForServices([key]));
+  const handleOrder = (text: string) => setOrder({ text });
 
-  /** «Хочу так же» из кейса: подставляем услуги и материалы проекта. */
-  const applyCase = (item: CaseItem) =>
-    setCalcState(stateForServices(item.calcKeys, item.preset));
+  // A direct link can reach the static HTML before React has mounted the sections.
+  useEffect(() => {
+    const { hash } = window.location;
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (!cancelled && window.scrollY === 0 && window.location.hash === hash) {
+        target.scrollIntoView({ behavior: "instant" });
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
-  /** «Оформить заявку» из калькулятора: передаём смету в форму. */
-  const handleOrder = (text: string) => setOrder({ text, nonce: Date.now() });
-
-  const site: SiteProps = {
-    calcState,
-    onCalcChange: setCalcState,
-    order,
-    onOrder: handleOrder,
-    onPickService: pickService,
-    onApplyCase: applyCase,
-  };
-
-  return <VariantOne {...site} />;
+  return (
+    <>
+      <a className="skip-link" href="#services">
+        Перейти к услугам
+      </a>
+      <Header />
+      <main>
+        <Hero />
+        <Services onPick={pickService} onOrder={handleOrder} />
+        <NfcSection onPick={pickService} />
+        <PrintSection onOrder={handleOrder} />
+        <Works onWantSame={({ calcKeys, preset }) => setCalcState(stateForServices(calcKeys, preset))} />
+        <About />
+        <Calculator state={calcState} onChange={setCalcState} onOrder={handleOrder} />
+        <Faq />
+        <Contact order={order} />
+      </main>
+      <Footer />
+      <MobileBar />
+    </>
+  );
 }

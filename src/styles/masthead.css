@@ -1,0 +1,516 @@
+/* The same mark serves as the shop sign, the header logo and the print on the NFC card. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  vertical-align: middle;
+  line-height: 1;
+  font-size: clamp(42px, 3.68vw, 56px);
+}
+.brand-gear {
+  width: 1em;
+  color: var(--color-flame);
+  transition: transform 0.35s var(--ease-print);
+}
+.brand-cut {
+  color: var(--color-paper);
+}
+.brand .wordmark {
+  width: 2.55em;
+}
+.brand-link {
+  flex: none;
+}
+.site-header .brand {
+  font-size: clamp(39px, 3.35vw, 52px);
+}
+.masthead.shell {
+  width: min(100%, 1660px);
+}
+.brand-link:hover .brand-gear {
+  transform: rotate(-7deg);
+}
+.site-header {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  border-bottom: 2px solid var(--color-ink);
+  transition: box-shadow 0.25s;
+}
+.site-header::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 3px;
+  height: 1px;
+  background-color: var(--color-ink);
+}
+.site-header.is-scrolled {
+  box-shadow: 0 4px 6px rgb(68 47 24 / 13%);
+}
+.masthead,
+.quick-contacts,
+.call-number,
+.contact-inks,
+.desktop-nav {
+  display: flex;
+  align-items: center;
+}
+.masthead {
+  justify-content: space-between;
+  gap: 18px;
+  height: calc(var(--header) - 2px);
+  padding-bottom: 3px;
+}
+.desktop-nav {
+  gap: clamp(18px, 2.15vw, 36px);
+}
+.desktop-nav a,
+.mobile-menu nav a {
+  position: relative;
+  display: block;
+  font: 550 clamp(14.5px, 1.16vw, 18px) / 1.3 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.032em;
+  padding-block: 12px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  background: var(--color-flame);
+  height: 2px;
+  transform: scaleX(0);
+  transition: transform 0.22s var(--ease-print);
+  transform-origin: left;
+}
+.desktop-nav a:hover,
+.masthead a[aria-current],
+.mobile-menu a[aria-current],
+.call-number:hover {
+  color: var(--color-flame);
+}
+.desktop-nav a:hover::after,
+.desktop-nav a[aria-current]::after {
+  transform: scaleX(1);
+}
+.quick-contacts {
+  flex-shrink: 0;
+  gap: clamp(16px, 1.8vw, 30px);
+}
+.call-number {
+  gap: 0.42em;
+  transition: color 0.25s;
+  font: 600 clamp(18px, 1.53vw, 24px) / 1.25 var(--font-display);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+.call-number svg {
+  width: 0.89em;
+  height: 0.89em;
+  color: var(--color-flame);
+}
+.contact-inks {
+  gap: 10px;
+}
+.contact-inks a {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 2.65vw, 41px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
+}
+.contact-inks svg {
+  width: 59%;
+}
+.contact-inks a:last-child svg {
+  width: 54%;
+  margin-right: 6%;
+}
+.contact-inks a:hover {
+  background-color: var(--color-flame);
+  transform: translateY(-2px);
+}
+.nav-handle,
+.mobile-menu {
+  display: none;
+}
+
+/* The side views belong to one continuous panoramic engraving. */
+.press-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-height: clamp(478px, 41.8vw, 765px);
+  padding-block: 0 clamp(44px, 5.2vw, 88px);
+  background: #efdfca var(--paper-grain);
+  background-blend-mode: multiply;
+  border-bottom: 3px solid var(--color-ink);
+}
+.press-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -8px;
+  height: 1px;
+  background-color: var(--color-ink);
+}
+.panorama,
+.panorama::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.panorama img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.panorama img + img {
+  display: none;
+}
+.panorama::after {
+  content: "";
+  background-image: var(--paper-grain);
+  mix-blend-mode: color-burn;
+  opacity: 0.48;
+  z-index: 1;
+}
+.poster {
+  width: min(42.4vw, 745px);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.poster-crest {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2cqw;
+  margin-bottom: 2.9cqw;
+  width: 61%;
+  animation: rise-in 0.52s var(--ease-print) both;
+}
+.poster-crest .print-star {
+  width: 3.3cqw;
+}
+.poster-crest .print-star:nth-child(3) {
+  width: 5.3cqw;
+}
+.poster-crest .rule {
+  height: clamp(4px, 1.1cqw, 9px);
+  flex: 1;
+  margin-inline: 0.7cqw;
+}
+.poster h1 {
+  color: #211c19;
+  width: 92.5%;
+  margin: 0 auto;
+  animation: ink-strike 0.58s var(--ease-print) both;
+}
+.poster .wordmark {
+  display: block;
+  width: 100%;
+  mask-image: var(--ink-wear);
+  mask-size: 62cqw;
+}
+.ribbon {
+  position: relative;
+  width: 100%;
+  color: var(--color-flame);
+  margin-top: 2.35cqw;
+  animation: set-ribbon 0.68s 0.12s var(--ease-print) both;
+}
+.ribbon svg {
+  width: 100%;
+  mask-size: 36cqw;
+}
+.ribbon span {
+  display: grid;
+  position: absolute;
+  inset: 0 0 22%;
+  place-content: center;
+  color: #fff0d7;
+  font: 600 5.65cqw/1 var(--font-display);
+  letter-spacing: 0.112em;
+  padding: 0 0 0.3cqw 0.11em;
+  text-transform: uppercase;
+}
+.poster-copy {
+  margin-top: 2.8cqw;
+  max-width: 24.7em;
+  font-size: clamp(16px, 3.36cqw, 24px);
+  font-weight: 620;
+  line-height: 1.47;
+  text-wrap: balance;
+  color: #302721;
+}
+.poster-actions {
+  display: flex;
+  gap: 2.6cqw;
+  justify-content: center;
+  margin-top: 4.45cqw;
+}
+.poster-actions .btn {
+  min-height: clamp(50px, 9.55cqw, 64px);
+  font-size: clamp(15px, 2.92cqw, 21px);
+  padding: 2.3cqw 4.05cqw;
+  gap: 1.95cqw;
+  white-space: nowrap;
+}
+.poster-actions .btn-line svg {
+  transition: transform 0.25s;
+}
+.poster-actions .btn-line:hover svg {
+  transform: translateX(4px);
+}
+.poster-actions .btn-primary {
+  margin-bottom: 2px;
+}
+.poster-copy,
+.poster-actions {
+  animation: rise-in 0.5s 0.21s var(--ease-print) both;
+}
+.poster-actions {
+  animation-delay: 0.28s;
+}
+
+@keyframes ink-strike {
+  from {
+    opacity: 0;
+    transform: scale(1.09);
+  }
+  56% {
+    opacity: 1;
+    transform: scale(0.987);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes set-ribbon {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (min-width: 1960px) {
+  .press-hero {
+    min-height: 39vw;
+  }
+}
+@media (max-width: 1180px) {
+  .desktop-nav {
+    gap: 1.6vw;
+  }
+  .site-header .brand {
+    font-size: 39px;
+  }
+  .site-header .contact-inks {
+    gap: 7px;
+  }
+  .site-header .quick-contacts {
+    gap: 13px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1100px) {
+  .desktop-nav a[href="#calc"] {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .desktop-nav {
+    display: none;
+  }
+  .masthead {
+    gap: 22px;
+  }
+  .masthead .quick-contacts {
+    margin-left: auto;
+  }
+  .nav-handle {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    margin-right: -7px;
+  }
+  .nav-handle svg {
+    width: 29px;
+    height: 29px;
+  }
+  .mobile-menu[open] {
+    display: block;
+    position: fixed;
+    inset: 0;
+    border: none;
+    margin: 0;
+    padding: 0;
+    color: var(--color-ink);
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    overscroll-behavior: contain;
+    animation: rise-in 0.3s var(--ease-print);
+  }
+  .mobile-menu::backdrop {
+    background: var(--color-ink);
+  }
+  .mobile-menu .shell {
+    max-width: 600px;
+    padding-bottom: 36px;
+  }
+  .mobile-menu nav {
+    border-block: 4px double;
+  }
+  .mobile-menu nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule-color);
+    padding: clamp(7px, 1.55vh, 16px) 0;
+    font-size: clamp(19px, 2.85vh, 33px);
+  }
+  .mobile-menu nav a::after {
+    content: "";
+    width: 0.42em;
+    height: 0.42em;
+    transform: rotate(45deg);
+    margin-right: 0.35em;
+    border: 2px solid;
+    border-bottom: none;
+    border-left: none;
+  }
+  .mobile-menu .quick-contacts {
+    justify-content: space-between;
+    margin-block: 24px;
+  }
+  .mobile-menu .call-number {
+    font-size: 23px;
+  }
+}
+@media (720px < width < 1024px) {
+  .panorama img {
+    width: calc(48% + 532px);
+    max-width: none;
+    margin-left: calc(26% - 266px);
+  }
+  .poster {
+    width: calc(23.5vw + 194px);
+  }
+  .poster-actions .btn {
+    padding-inline: 3.5cqw;
+  }
+  .press-hero {
+    min-height: clamp(425px, 51vw, 478px);
+  }
+}
+@media (max-width: 767px) {
+  .masthead {
+    gap: 9px;
+  }
+  .site-header .brand,
+  .mobile-menu .brand {
+    font-size: clamp(31px, 8.8vw, 39px);
+  }
+  .site-header .call-number {
+    font-size: clamp(14px, 4.2vw, 18px);
+  }
+  .mobile-actions {
+    position: fixed;
+    z-index: 42;
+    display: flex;
+    gap: 12px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-top: 4px double;
+    padding: 10px var(--gutter) max(13px, env(safe-area-inset-bottom));
+    animation: rise-in 0.36s var(--ease-print) both;
+  }
+  .is-locked .mobile-actions {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .press-hero {
+    min-height: 0;
+    padding-block: clamp(38px, 10vw, 60px) clamp(220px, 62vw, 376px);
+  }
+  .poster {
+    width: min(89.5%, 485px);
+  }
+  .poster-crest {
+    margin-bottom: 4.6cqw;
+  }
+  .poster-crest .print-star:nth-child(3) {
+    width: 6.4cqw;
+  }
+  .ribbon {
+    margin-top: 3.5cqw;
+  }
+  .poster-copy {
+    max-width: 95%;
+    font-size: clamp(15px, 4.4cqw, 18px);
+    margin-top: 5cqw;
+  }
+  .poster-actions {
+    width: 100%;
+    gap: 3cqw;
+    margin-top: 6.5cqw;
+  }
+  .poster-actions .btn {
+    font-size: clamp(12px, 3.95cqw, 17px);
+    min-height: 48px;
+    padding-inline: 2.9cqw;
+    gap: 1.8cqw;
+  }
+  /* Rejoin the edges of the same engraving so both presses fit in portrait. */
+  .panorama {
+    top: auto;
+    height: clamp(202px, 58vw, 352px);
+    mask-image: linear-gradient(transparent, black 18%);
+  }
+  .panorama img {
+    position: absolute;
+    left: 0;
+    width: min(147%, 925px);
+    max-width: none;
+  }
+  .panorama img + img {
+    display: block;
+    left: auto;
+    right: 0;
+    mask-image: linear-gradient(to left, black 46vw, transparent 54vw);
+  }
+}
+@media (max-width: 560px) {
+  .site-header .contact-inks {
+    display: none;
+  }
+}
+@media (max-width: 362px) {
+  .site-header .call-number svg {
+    display: none;
+  }
+  .poster-actions .btn {
+    padding-inline: 2cqw;
+  }
+}

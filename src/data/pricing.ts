@@ -253,12 +253,14 @@ export function getEstimate(state: CalcState): Estimate {
       amount: CARD_PRICES[material]?.[qty] ?? 0,
     });
     if (design) lines.push({ label: "Дизайн визитки с нуля", amount: 1500 });
-    days = Math.max(days, 4 + (design ? 2 : 0) + (material === "designer" ? 2 : 0) + (material === "nfc" ? 2 : 0));
+    days = Math.max(
+      days,
+      4 + (design ? 2 : 0) + (material === "designer" ? 2 : 0) + (material === "nfc" ? 2 : 0),
+    );
   }
 
   const subtotal = lines.reduce((sum, line) => sum + line.amount, 0);
-  const discount =
-    enabledCount >= 2 ? Math.round((subtotal * COMPLEX_DISCOUNT) / 100) * 100 : 0;
+  const discount = enabledCount >= 2 ? Math.round((subtotal * COMPLEX_DISCOUNT) / 100) * 100 : 0;
   if (discount > 0) lines.push({ label: "Скидка за комплекс · 5%", amount: -discount });
 
   return {
@@ -274,12 +276,16 @@ export function getEstimate(state: CalcState): Estimate {
 
 /** Текст заявки для формы обратной связи. */
 export function buildOrderText(estimate: Estimate, state: CalcState): string {
-  const rows = estimate.lines.map((line) => `• ${line.label} — ${formatMoney(line.amount)}`);
+  const rows = estimate.lines.map((line) => `• ${line.label}: ${formatMoney(line.amount)}`);
   const head = "Здравствуйте! Хочу заказать:";
-  const tail = [
-    `Итого: ${formatMoney(estimate.total)}`,
-    `Срок: ${termLabel(estimate.days)}`,
-  ];
+  const tail = [`Итого: ${formatMoney(estimate.total)}`, `Срок: ${termLabel(estimate.days)}`];
   const services = SERVICE_ORDER.filter((key) => state[key].enabled).map((key) => SERVICES[key].label);
-  return [head, ...rows, "", ...tail, `Услуги: ${services.join(", ")}`, "Пришлите, пожалуйста, точную смету и макет."].join("\n");
+  return [
+    head,
+    ...rows,
+    "",
+    ...tail,
+    `Услуги: ${services.join(", ")}`,
+    "Пришлите, пожалуйста, точную смету и макет.",
+  ].join("\n");
 }
