@@ -143,7 +143,7 @@ export function Contact({ order }: ContactProps) {
         <Reveal>
           <div>
             <div className="flex items-center gap-3">
-              <span className="eyebrow text-ink/60">07</span>
+              <span className="eyebrow text-ink/60">08</span>
               <span className="h-px w-8 bg-ink/30" />
               <span className="eyebrow text-ink/60">Контакты</span>
             </div>

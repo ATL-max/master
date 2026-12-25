@@ -84,7 +84,7 @@ export function Header() {
             <Logo />
           </a>
 
-          <nav aria-label="Основная навигация" className="hidden items-center gap-6 lg:flex xl:gap-8">
+          <nav aria-label="Основная навигация" className="hidden items-center gap-5 lg:flex xl:gap-7">
             {NAV.map((item) => {
               const isActive = active === item.id;
               return (

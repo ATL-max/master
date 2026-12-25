@@ -31,21 +31,7 @@ export function ArrowUpRight(props: IconProps) {
   );
 }
 
-export function ArrowDown(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M12 5v14M6 13l6 6 6-6" />
-    </svg>
-  );
-}
 
-export function ArrowRight(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M4 12h16M14 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 export function Check(props: IconProps) {
   return (
@@ -193,10 +179,45 @@ export function Spark(props: IconProps) {
   );
 }
 
-export function Star(props: IconProps) {
+
+
+export function Layers(props: IconProps) {
   return (
-    <svg {...base(props)} fill="currentColor" stroke="none">
-      <path d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95L12 2.6Z" />
+    <svg {...base(props)}>
+      <path d="m12 4 8.5 4.5L12 13 3.5 8.5 12 4Z" />
+      <path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5" />
+    </svg>
+  );
+}
+
+export function Poster(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="4.5" y="3" width="15" height="18" rx="2" />
+      <rect x="7.8" y="6.5" width="8.4" height="6" rx="0.8" />
+      <path d="M7.8 16h8.4M7.8 18.5h5" />
+    </svg>
+  );
+}
+
+export function Banner(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <circle cx="6.2" cy="8.2" r="0.8" fill="currentColor" stroke="none" />
+      <circle cx="17.8" cy="8.2" r="0.8" fill="currentColor" stroke="none" />
+      <circle cx="6.2" cy="15.8" r="0.8" fill="currentColor" stroke="none" />
+      <circle cx="17.8" cy="15.8" r="0.8" fill="currentColor" stroke="none" />
+      <path d="M8.5 12h7" />
+    </svg>
+  );
+}
+
+export function UvLamp(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M4 15.5h16l-1.6 4H5.6l-1.6-4Z" />
+      <path d="M12 3.5v4M6.5 6l2.5 2.5M17.5 6 15 8.5M9 11.5h6" />
     </svg>
   );
 }

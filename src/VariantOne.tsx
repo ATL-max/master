@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { NfcSection } from "@/components/NfcSection";
+import { PrintSection } from "@/components/PrintSection";
 import { Services } from "@/components/Services";
 import { Works } from "@/components/Works";
 import { ArrowUpRight, Phone } from "@/components/icons";
@@ -44,6 +45,7 @@ export default function VariantOne({
         <Marquee />
         <Services onPick={onPickService} />
         <NfcSection />
+        <PrintSection onOrder={onOrder} />
         <Works onWantSame={onApplyCase} />
         <About />
         <Calculator state={calcState} onChange={onCalcChange} onOrder={onOrder} />

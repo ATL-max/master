@@ -79,7 +79,7 @@ export function Calculator({ state, onChange, onOrder }: CalculatorProps) {
       <div className="shell relative">
         <Reveal>
           <SectionHeading
-            num="05"
+            num="06"
             label="Расчёт"
             title={
               <>

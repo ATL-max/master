@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useInView } from "@/lib/hooks";
 import { cn } from "@/utils/cn";
 
-import cafe from "@/assets/img/work-cafe.jpg";
+import cafe from "@/assets/img/work-cafe.webp";
 
 import { ArrowUpRight, Check, Lock, Waves } from "./icons";
 

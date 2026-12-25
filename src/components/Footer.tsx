@@ -7,8 +7,8 @@ const FOOTER_SERVICES = [
   { label: "NFC-метки и стенды", href: "#services" },
   { label: "Сайты-визитки и лендинги", href: "#services" },
   { label: "Визитки с NFC", href: "#services" },
-  { label: "Полиграфия и наружка", href: "#services" },
-  { label: "Вывески и таблички", href: "#services" },
+  { label: "Плёнка, плакаты, баннеры", href: "#print" },
+  { label: "Таблички и УФ-печать на ПВХ", href: "#print" },
 ];
 
 export function Footer() {

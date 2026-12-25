@@ -12,10 +12,6 @@ import type { OrderDraft, SiteProps } from "@/lib/variant";
 
 /**
  * Точка входа сайта мастерской рекламы «А-Принт».
- *
- * Опубликован вариант A — тёплый «бумажный» стиль с сигнальным оранжевым.
- * Альтернативный тёмный дизайн (вариант B) лежит в `src/v2` и в сборку не
- * попадает: его подключает только собственный `VariantTwo.tsx`.
  */
 export default function App() {
   const [calcState, setCalcState] = useState<CalcState>(DEFAULT_STATE);

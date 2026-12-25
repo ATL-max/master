@@ -16,7 +16,7 @@ export function Faq() {
           <Reveal>
             <div className="lg:sticky lg:top-[112px]">
               <div className="flex items-center gap-3">
-                <span className="eyebrow text-flame">06</span>
+                <span className="eyebrow text-flame">07</span>
                 <span className="h-px w-8 bg-ink/20" />
                 <span className="eyebrow text-mute">Вопросы</span>
               </div>

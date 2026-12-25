@@ -42,7 +42,7 @@ export function About() {
 
           <Reveal delay={90}>
             <SectionHeading
-              num="04"
+              num="05"
               label="Мастерская"
               title="Не подрядчики, а ваши печатники, дизайнеры и технари"
               titleClassName="text-[clamp(1.85rem,3vw,2.85rem)]"

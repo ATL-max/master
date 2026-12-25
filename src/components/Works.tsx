@@ -40,7 +40,7 @@ export function Works({ onWantSame }: WorksProps) {
       <div className="shell">
         <Reveal>
           <SectionHeading
-            num="03"
+            num="04"
             label="Работы"
             title={
               <>
