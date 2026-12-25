@@ -1,0 +1,430 @@
+/* ------------------------------------------------------------------ */
+/*  Альтернативный вариант B — тёмная «техно»-тема.                    */
+/*  В сборку основного сайта (вариант A) не входит: подключается       */
+/*  только из src/v2/VariantTwo.tsx.                                   */
+/* ------------------------------------------------------------------ */
+/* ================================================================== */
+/*  ВАРИАНТ 2 — «Signal»: тёмная техно-тема                           */
+/* ================================================================== */
+
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./assets/fonts/onest-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("./assets/fonts/onest-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/jetbrains-mono-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-onest: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-night: #06080b;
+  --color-panel: #0e131a;
+  --color-panel2: #151d27;
+  --color-signal: #35e7ff;
+  --color-berry: #ff3d81;
+  --color-sun: #ffd23f;
+  --color-gis: #39d98a;
+}
+
+body.theme-v2 {
+  background-color: #06080b;
+  color-scheme: dark;
+}
+
+@layer base {
+  .v2-root {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--color-night);
+    color: #eef3f7;
+    font-family: var(--font-onest);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .v2-root h1,
+  .v2-root h2,
+  .v2-root h3,
+  .v2-root h4 {
+    font-family: var(--font-onest);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .v2-root ::selection {
+    background: var(--color-signal);
+    color: #04070a;
+  }
+  .v2-root :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  .v2-root [id] {
+    scroll-margin-top: 92px;
+  }
+}
+
+@layer components {
+  /* техничная подпись */
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  /* кнопки */
+  .v2-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 16px 24px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: transparent;
+    color: #fff;
+    font-family: var(--font-onest);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .v2-btn:hover {
+    transform: translateY(-2px);
+  }
+  .v2-btn:active {
+    transform: translateY(0);
+  }
+  .v2-btn--sm {
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 13.5px;
+  }
+  .v2-btn--signal {
+    background: var(--color-signal);
+    color: #04070a;
+    box-shadow: 0 20px 44px -24px rgba(53, 231, 255, 0.9);
+  }
+  .v2-btn--signal:hover {
+    background: #74f1ff;
+  }
+  .v2-btn--line {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+  .v2-btn--line:hover {
+    border-color: var(--color-signal);
+    background: rgba(53, 231, 255, 0.06);
+    color: var(--color-signal);
+  }
+  .v2-btn--night {
+    background: var(--color-night);
+    color: #fff;
+  }
+  .v2-btn--night:hover {
+    background: #131a22;
+  }
+  .v2-btn--nightline {
+    border-color: rgba(4, 7, 10, 0.35);
+    color: #04070a;
+  }
+  .v2-btn--nightline:hover {
+    border-color: #04070a;
+    background: #04070a;
+    color: #fff;
+  }
+  .v2-btn--wa {
+    background: #25d366;
+    color: #04250f;
+  }
+  .v2-btn--wa:hover {
+    background: #47e282;
+  }
+  .v2-arrow {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .v2-btn:hover .v2-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  /* чипы-переключатели (моно) */
+  .v2-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .v2-chip:hover {
+    border-color: rgba(255, 255, 255, 0.42);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .v2-chip[aria-pressed="true"] {
+    border-color: var(--color-signal);
+    background: var(--color-signal);
+    color: #04070a;
+  }
+
+  /* варианты параметров в калькуляторе */
+  .v2-opt {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: var(--font-onest);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .v2-opt:hover {
+    border-color: rgba(255, 255, 255, 0.42);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  .v2-opt[aria-pressed="true"] {
+    border-color: var(--color-signal);
+    background: var(--color-signal);
+    color: #04070a;
+  }
+  .v2-opt small {
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    opacity: 0.62;
+  }
+
+  /* поля формы */
+  .v2-field {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+    font-family: var(--font-onest);
+    font-size: 15px;
+    font-weight: 500;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .v2-field::placeholder {
+    color: rgba(255, 255, 255, 0.28);
+  }
+  .v2-field:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .v2-field:focus {
+    outline: none;
+    border-color: var(--color-signal);
+    background: rgba(53, 231, 255, 0.05);
+    box-shadow: 0 0 0 4px rgba(53, 231, 255, 0.14);
+  }
+  .v2-field[aria-invalid="true"] {
+    border-color: var(--color-berry);
+    background: rgba(255, 61, 129, 0.07);
+  }
+
+  /* ссылки-«таблетки» (отзывы, соцсети) */
+  .v2-linkchip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .v2-linkchip:hover {
+    border-color: var(--color-signal);
+    background: rgba(53, 231, 255, 0.06);
+    color: var(--color-signal);
+  }
+
+  /* переключатель вариантов дизайна */
+  .vswitch {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid rgba(20, 19, 15, 0.18);
+    border-radius: 999px;
+    color: var(--color-ink);
+  }
+  .vswitch--on-dark {
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+  .vswitch-label {
+    display: none;
+    padding: 0 7px 0 10px;
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+  @media (min-width: 1280px) {
+    .vswitch-label {
+      display: inline;
+    }
+  }
+  .vswitch-btn {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 26px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .vswitch-btn:hover {
+    background: rgba(20, 19, 15, 0.08);
+  }
+  .vswitch--on-dark .vswitch-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .vswitch-btn[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .vswitch--on-dark .vswitch-btn[aria-pressed="true"] {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* фоновая сетка и «сканер» в телефоне */
+  .v2-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .v2-scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 15;
+    height: 46px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, rgba(53, 231, 255, 0.2), transparent);
+    animation: v2-scan 4.5s ease-in-out infinite;
+  }
+}
+
+@keyframes v2-ripple {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes v2-scan {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(520%);
+  }
+}

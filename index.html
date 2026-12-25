@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2eee6" />
+    <title>А-Принт — мастерская рекламы в Новосибирске: NFC-метки, сайты, визитки</title>
+    <meta
+      name="description"
+      content="Мастерская рекламы «А-Принт» в Новосибирске: NFC-метки и стенды, сайты-визитки и лендинги, визитки и полиграфия. Одно касание телефона — и клиент уже на вашем сайте. Отзывы — на Яндекс Картах и в 2ГИС."
+    />
+    <meta property="og:title" content="А-Принт — мастерская рекламы в Новосибирске" />
+    <meta
+      property="og:description"
+      content="NFC-метки, сайты и визитки для малого бизнеса. Реклама, к которой прикасаются. Отзывы клиентов — на Яндекс Картах и в 2ГИС."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff4a17'/%3E%3Cpath d='M18 46 32 16l14 30M24 38h16' fill='none' stroke='%2314130f' stroke-width='6' stroke-linecap='square'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      /* Запасной переход на собранную версию (./docs/), если на GitHub Pages
+         включён режим Deploy from a branch -> / (root) без сборки через Actions. */
+      (function () {
+        var entry = document.querySelector('script[src="/src/main.tsx"]');
+        if (!entry) return;
+        if (location.protocol === "file:") {
+          location.replace("./docs/index.html" + location.search + location.hash);
+          return;
+        }
+        var host = location.hostname;
+        if (!host || host === "localhost" || host === "127.0.0.1" || host === "0.0.0.0") return;
+        var redirected = false;
+        function fallbackToDocs() {
+          if (redirected) return;
+          var root = document.getElementById("root");
+          if (root && root.childElementCount > 0) return;
+          fetch("./docs/index.html", { method: "HEAD" })
+            .then(function (res) {
+              if (res.ok && !redirected) {
+                redirected = true;
+                location.replace("./docs/" + location.search + location.hash);
+              }
+            })
+            .catch(function () {});
+        }
+        entry.addEventListener("error", fallbackToDocs);
+        window.addEventListener("load", function () {
+          setTimeout(fallbackToDocs, 800);
+        });
+      })();
+    </script>
+  </body>
+</html>
