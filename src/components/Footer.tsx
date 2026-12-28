@@ -46,7 +46,9 @@ export function Footer() {
         </div>
         <div className="colophon">
           <p>© {new Date().getFullYear()} Мастерская рекламы «А-Принт»</p>
-          <p>Цены на сайте не являются публичной офертой.</p>
+          <p>
+            Цены на сайте не являются публичной офертой. <a href="politika.html" target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>Политика обработки персональных данных</a>
+          </p>
         </div>
       </div>
     </footer>

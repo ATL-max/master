@@ -261,7 +261,9 @@ function OrderForm({ order }: ContactProps) {
                   aria-invalid={!!errors.consent}
                   aria-describedby={errors.consent ? "error-consent" : undefined}
                 />
-                Согласен на обработку персональных данных для ответа на заявку
+                <span>
+                  Даю <a href="soglasie.html" target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>согласие на обработку персональных данных</a>. С <a href="politika.html" target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>политикой</a> ознакомлен.
+                </span>
               </label>
               {errors.consent && (
                 <p id="error-consent" className="field-error">
