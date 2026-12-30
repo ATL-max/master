@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { CONTACTS } from "@/data/content";
+import type { LegalDocId } from "@/data/legal";
 import { useCopy } from "@/lib/hooks";
 
 import {
@@ -19,7 +20,10 @@ import {
 } from "./icons";
 import { Reveal } from "./Reveal";
 
-type ContactProps = { order: { text: string } | null };
+type ContactProps = {
+  order: { text: string } | null;
+  onOpenLegal: (id: LegalDocId) => void;
+};
 type Errors = Partial<Record<"name" | "phone" | "consent", string>>;
 
 function formatPhone(raw: string) {
@@ -36,7 +40,7 @@ function formatPhone(raw: string) {
   return out;
 }
 
-export function Contact({ order }: ContactProps) {
+export function Contact({ order, onOpenLegal }: ContactProps) {
   return (
     <section id="contact" className="section contact">
       <div className="shell contact-layout">
@@ -82,7 +86,7 @@ export function Contact({ order }: ContactProps) {
             </p>
           </div>
         </Reveal>
-        <OrderForm order={order} />
+        <OrderForm order={order} onOpenLegal={onOpenLegal} />
       </div>
     </section>
   );
@@ -99,7 +103,7 @@ function buildDraft(form: { name: string; phone: string; contact: string; messag
   ].join("\n");
 }
 
-function OrderForm({ order }: ContactProps) {
+function OrderForm({ order, onOpenLegal }: ContactProps) {
   const [form, setForm] = useState({ name: "", phone: "", contact: "", message: "", consent: false });
   const [errors, setErrors] = useState<Errors>({});
   const [summary, setSummary] = useState("");
@@ -285,7 +289,7 @@ function OrderForm({ order }: ContactProps) {
               />
             </div>
             <div className="col-span-full">
-              <label className="consent" htmlFor="field-consent">
+              <div className="consent">
                 <input
                   required
                   id="field-consent"
@@ -296,8 +300,26 @@ function OrderForm({ order }: ContactProps) {
                   aria-invalid={!!errors.consent}
                   aria-describedby={errors.consent ? "error-consent" : undefined}
                 />
-                Согласен на обработку персональных данных для ответа на заявку
-              </label>
+                <span>
+                  <label htmlFor="field-consent">Согласен на обработку персональных данных</label> (
+                  <button
+                    type="button"
+                    className="consent-link"
+                    onClick={() => onOpenLegal("consent")}
+                  >
+                    согласие
+                  </button>
+                  ,{" "}
+                  <button
+                    type="button"
+                    className="consent-link"
+                    onClick={() => onOpenLegal("policy")}
+                  >
+                    политика конфиденциальности
+                  </button>
+                  )
+                </span>
+              </div>
               {errors.consent && (
                 <p id="error-consent" className="field-error">
                   {errors.consent}

@@ -408,12 +408,19 @@ textarea.field {
 }
 .order-fields .consent {
   display: flex;
-  cursor: pointer;
   align-items: flex-start;
   gap: 10px;
   color: var(--color-mute);
   font-size: 13px;
   font-weight: 550;
+  line-height: 1.45;
+  margin: 0;
+}
+.order-fields .consent label {
+  display: inline;
+  cursor: pointer;
+  font-size: inherit;
+  font-weight: inherit;
   margin: 0;
 }
 .consent input {
@@ -422,6 +429,22 @@ textarea.field {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
+  cursor: pointer;
+}
+.consent-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.consent-link:hover {
+  color: var(--color-flame-2);
 }
 .order-slip pre {
   font: 550 14px/1.6 var(--font-sans);

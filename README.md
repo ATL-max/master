@@ -48,6 +48,7 @@ node scripts/pages.mjs  # сборка, проверка и обновление
 | --- | --- |
 | Телефон, почта, Telegram, WhatsApp, MAX, ВКонтакте, город | `CONTACTS` в `src/data/content.ts` |
 | Ссылки на отзывы Яндекс Карт и 2ГИС | `REVIEWS` в `src/data/content.ts` |
+| Политика конфиденциальности и согласие на ПДн | `LEGAL_DOCS` в `src/data/legal.ts` |
 | Кейсы, услуги, FAQ | `CASES`, `SERVICE_CARDS`, `EXTRA_SERVICES`, `FAQ` в `src/data/content.ts` |
 | Прейскурант печати и тексты заявок | `PRINT_SERVICES` в `src/data/content.ts` |
 | Цены и параметры калькулятора | `src/data/pricing.ts` |

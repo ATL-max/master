@@ -1,8 +1,9 @@
 import { CONTACTS, NAV, REVIEWS } from "@/data/content";
+import type { LegalDocId } from "@/data/legal";
 
 import { Logo } from "./Logo";
 
-export function Footer() {
+export function Footer({ onOpenLegal }: { onOpenLegal: (id: LegalDocId) => void }) {
   return (
     <footer className="site-footer ink-board">
       <div className="shell">
@@ -52,6 +53,26 @@ export function Footer() {
         </div>
         <div className="colophon">
           <p>© {new Date().getFullYear()} Мастерская рекламы «А-Принт»</p>
+          <div className="footer-legal">
+            <a
+              href="#policy"
+              onClick={(event) => {
+                event.preventDefault();
+                onOpenLegal("policy");
+              }}
+            >
+              Политика конфиденциальности
+            </a>
+            <a
+              href="#consent"
+              onClick={(event) => {
+                event.preventDefault();
+                onOpenLegal("consent");
+              }}
+            >
+              Согласие на обработку персональных данных
+            </a>
+          </div>
           <p>Цены на сайте не являются публичной офертой.</p>
         </div>
       </div>
