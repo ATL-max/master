@@ -232,7 +232,8 @@
   transform: rotate(45deg);
 }
 .tariff-material,
-.tariff-term {
+.tariff-term,
+.tariff-minimum {
   font-size: 14px;
   color: var(--color-mute);
 }
@@ -241,6 +242,16 @@
 }
 .tariff-term {
   white-space: nowrap;
+}
+.tariff-by-order h3 {
+  grid-column: 1 / 3;
+  justify-self: start;
+}
+.tariff-minimum {
+  justify-self: end;
+  min-width: 0;
+  white-space: nowrap;
+  font-weight: 650;
 }
 .tariff-line strong {
   font: 600 clamp(19px, 1.62vw, 25px) / 1.2 var(--font-display);
@@ -321,6 +332,14 @@
     max-width: none;
     padding-left: 43px;
   }
+  .tariff-by-order h3 {
+    grid-column: auto;
+  }
+  .tariff-minimum {
+    white-space: normal;
+    text-align: right;
+    line-height: 1.3;
+  }
 }
 @media (max-width: 768px) {
   .tariff-line {
@@ -354,6 +373,21 @@
     grid-area: price;
     justify-self: end;
     font-size: clamp(16px, 4.7vw, 21px);
+  }
+  .tariff-by-order {
+    grid-template-areas: "title title" "minimum action" "price action";
+    row-gap: 4px;
+  }
+  .tariff-minimum {
+    grid-area: minimum;
+    font-size: 12px;
+    margin-top: 5px;
+    text-align: left;
+  }
+  .tariff-by-order strong,
+  .tariff-minimum {
+    justify-self: start;
+    padding-left: 28px;
   }
   .tariff-line .press-link {
     grid-area: action;
@@ -393,6 +427,10 @@
   }
 }
 @media (max-width: 350px) {
+  .tariff-by-order .press-link {
+    font-size: 13px;
+    gap: 3px;
+  }
   .service h3 {
     font-size: 15.5px;
   }

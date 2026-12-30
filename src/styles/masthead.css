@@ -62,7 +62,7 @@
   padding-bottom: 3px;
 }
 .desktop-nav {
-  gap: clamp(18px, 2.15vw, 36px);
+  gap: clamp(14px, 1.75vw, 32px);
 }
 .desktop-nav a,
 .mobile-menu nav a {
@@ -99,12 +99,12 @@
 }
 .quick-contacts {
   flex-shrink: 0;
-  gap: clamp(16px, 1.8vw, 30px);
+  gap: clamp(12px, 1.45vw, 26px);
 }
 .call-number {
   gap: 0.42em;
   transition: color 0.25s;
-  font: 600 clamp(18px, 1.53vw, 24px) / 1.25 var(--font-display);
+  font: 600 clamp(17px, 1.45vw, 23px) / 1.25 var(--font-display);
   letter-spacing: 0.015em;
   white-space: nowrap;
 }
@@ -114,12 +114,12 @@
   color: var(--color-flame);
 }
 .contact-inks {
-  gap: 10px;
+  gap: 8px;
 }
 .contact-inks a {
   display: grid;
   place-items: center;
-  width: clamp(34px, 2.65vw, 41px);
+  width: clamp(32px, 2.45vw, 39px);
   aspect-ratio: 1;
   border-radius: 50%;
   background-color: var(--color-ink);
@@ -129,11 +129,17 @@
     transform 0.25s;
 }
 .contact-inks svg {
-  width: 59%;
+  width: 58%;
 }
-.contact-inks a:last-child svg {
-  width: 54%;
+.contact-inks .ink-tg svg {
+  width: 53%;
   margin-right: 6%;
+}
+.contact-inks .ink-max svg {
+  width: 56%;
+}
+.contact-inks .ink-vk svg {
+  width: 66%;
 }
 .contact-inks a:hover {
   background-color: var(--color-flame);
@@ -315,22 +321,30 @@
     min-height: 39vw;
   }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1260px) {
   .desktop-nav {
-    gap: 1.6vw;
+    gap: 1.25vw;
   }
   .site-header .brand {
-    font-size: 39px;
+    font-size: 36px;
   }
   .site-header .contact-inks {
-    gap: 7px;
+    gap: 6px;
+  }
+  .site-header .contact-inks a {
+    width: 31px;
   }
   .site-header .quick-contacts {
-    gap: 13px;
+    gap: 10px;
   }
 }
-@media (min-width: 1024px) and (max-width: 1100px) {
+@media (min-width: 1024px) and (max-width: 1160px) {
   .desktop-nav a[href="#calc"] {
+    display: none;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1080px) {
+  .desktop-nav a[href="#about"] {
     display: none;
   }
 }
@@ -400,10 +414,18 @@
   }
   .mobile-menu .quick-contacts {
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
     margin-block: 24px;
   }
+  .mobile-menu .contact-inks {
+    gap: 10px;
+  }
+  .mobile-menu .contact-inks a {
+    width: 38px;
+  }
   .mobile-menu .call-number {
-    font-size: 23px;
+    font-size: 22px;
   }
 }
 @media (720px < width < 1024px) {
@@ -501,7 +523,7 @@
     mask-image: linear-gradient(to left, black 46vw, transparent 54vw);
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 680px) {
   .site-header .contact-inks {
     display: none;
   }

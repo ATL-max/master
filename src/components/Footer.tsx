@@ -26,12 +26,18 @@ export function Footer() {
           <div className="footer-contact">
             <a href={CONTACTS.phoneHref}>{CONTACTS.phoneDisplay}</a>
             <a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
               <a href={CONTACTS.whatsappHref} target="_blank" rel="noopener noreferrer">
                 WhatsApp
               </a>
               <a href={CONTACTS.telegramHref} target="_blank" rel="noopener noreferrer">
                 Telegram
+              </a>
+              <a href={CONTACTS.maxHref} target="_blank" rel="noopener noreferrer">
+                MAX
+              </a>
+              <a href={CONTACTS.vkHref} target="_blank" rel="noopener noreferrer">
+                ВКонтакте
               </a>
             </div>
           </div>
@@ -46,9 +52,7 @@ export function Footer() {
         </div>
         <div className="colophon">
           <p>© {new Date().getFullYear()} Мастерская рекламы «А-Принт»</p>
-          <p>
-            Цены на сайте не являются публичной офертой. <a href="politika.html" target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>Политика обработки персональных данных</a>
-          </p>
+          <p>Цены на сайте не являются публичной офертой.</p>
         </div>
       </div>
     </footer>

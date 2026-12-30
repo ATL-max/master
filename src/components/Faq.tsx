@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { CONTACTS, FAQ } from "@/data/content";
 
-import { Phone, Plus, Send } from "./icons";
+import { MaxIcon, Phone, Plus, Send, VkIcon } from "./icons";
 import { Reveal } from "./Reveal";
 
 export function Faq() {
@@ -14,7 +14,7 @@ export function Faq() {
         <Reveal>
           <div className="faq-intro">
             <h2 className="display-section impressed">Частые вопросы</h2>
-            <p>Не нашли ответ? Позвоните нам или напишите в Telegram.</p>
+            <p>Не нашли ответ? Позвоните нам или напишите в мессенджер.</p>
             <a href={CONTACTS.phoneHref}>
               <Phone />
               {CONTACTS.phoneDisplay}
@@ -22,6 +22,14 @@ export function Faq() {
             <a href={CONTACTS.telegramHref} target="_blank" rel="noopener noreferrer">
               <Send />
               {CONTACTS.telegram}
+            </a>
+            <a href={CONTACTS.maxHref} target="_blank" rel="noopener noreferrer">
+              <MaxIcon />
+              Написать в MAX
+            </a>
+            <a href={CONTACTS.vkHref} target="_blank" rel="noopener noreferrer">
+              <VkIcon />
+              Группа ВКонтакте
             </a>
           </div>
         </Reveal>

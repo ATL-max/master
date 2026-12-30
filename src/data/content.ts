@@ -15,6 +15,8 @@ export const CONTACTS = {
   telegram: "@atlantprint",
   telegramHref: "https://t.me/atlantprint",
   whatsappHref: "https://wa.me/79139177500",
+  maxHref: "https://max.ru/u/f9LHodD0cOLjGewqIYDAyRGzWRH8D0ykKs0Q8_SyI54OCGiHaB2DO2hA_jY",
+  vkHref: "https://vk.ru/aprintnsk",
   city: "Новосибирск",
   addressMapHref: "https://yandex.ru/maps/org/a_print/233173619940/",
   hours: "Пн–Пт 10:00–19:00 · Сб по договорённости",
@@ -97,7 +99,7 @@ export const SERVICE_CARDS: ServiceCardDef[] = [
     title: "Печать и вывески",
     price: "от 190 ₽",
     priceNote: "за плакат",
-    description: "Плакаты, плёнка для витрин, баннеры, таблички и УФ-печать на ПВХ.",
+    description: "Печать на плёнке, ПВХ и майках. Плакаты, баннеры, таблички и УФ-наклейки.",
     term: "от 1 дня",
   },
 ];
@@ -145,13 +147,10 @@ export const NFC_STEPS = [
 export type PrintServiceDef = {
   id: string;
   title: string;
-  price: string;
-  priceNote: string;
-  term: string;
   description: string;
   specs: string[];
   orderDraft: string;
-};
+} & ({ price: string; priceNote: string; term: string } | { minimumOrder: number });
 
 export const PRINT_SERVICES: PrintServiceDef[] = [
   {
@@ -233,6 +232,32 @@ export const PRINT_SERVICES: PrintServiceDef[] = [
     ],
     orderDraft:
       "Здравствуйте! Интересует УФ-печать на ПВХ.\nТолщина пластика (3 / 5 / 8 / 10 мм): \nРазмер и количество: \nНужна ли фигурная резка: ",
+  },
+  {
+    id: "uv-dtf",
+    title: "УФ-ДТФ (печать на майках)",
+    minimumOrder: 2450,
+    description: "Наносим на майки логотипы, надписи и рисунки. Для расчёта стоимости укажите:",
+    specs: [
+      "Размер принта в сантиметрах",
+      "Место нанесения: на груди или на спине",
+      "Цвет и количество маек",
+    ],
+    orderDraft:
+      "Здравствуйте! Нужна печать на майках (УФ-ДТФ).\nКоличество и цвет маек: \nРазмер принта (см): \nМесто нанесения: \nЕсть ли готовый макет: ",
+  },
+  {
+    id: "uv-stickers",
+    title: "УФ-наклейки",
+    minimumOrder: 3650,
+    description: "Печатаем УФ-наклейки для упаковки и сувениров. Для расчёта стоимости укажите:",
+    specs: [
+      "Размер одной наклейки в миллиметрах",
+      "Количество наклеек каждого вида",
+      "Материал поверхности для нанесения",
+    ],
+    orderDraft:
+      "Здравствуйте! Хочу заказать УФ-наклейки.\nРазмер наклейки (мм): \nКоличество: \nНа что будем клеить: \nЕсть ли готовый макет: ",
   },
 ];
 

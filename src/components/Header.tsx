@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { CONTACTS, NAV, NAV_IDS } from "@/data/content";
 import { useLockBody, useScrolled, useScrollSpy } from "@/lib/hooks";
 
-import { CalculatorIcon, Close, Menu, Phone, Send, WhatsApp } from "./icons";
+import { CalculatorIcon, Close, MaxIcon, Menu, Phone, Send, VkIcon, WhatsApp } from "./icons";
 import { Logo } from "./Logo";
 
 function QuickContacts() {
@@ -19,6 +19,7 @@ function QuickContacts() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Написать в WhatsApp"
+          title="WhatsApp"
         >
           <WhatsApp />
         </a>
@@ -27,8 +28,30 @@ function QuickContacts() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Написать в Telegram"
+          title="Telegram"
+          className="ink-tg"
         >
           <Send />
+        </a>
+        <a
+          href={CONTACTS.maxHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Написать в MAX"
+          title="MAX"
+          className="ink-max"
+        >
+          <MaxIcon />
+        </a>
+        <a
+          href={CONTACTS.vkHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Группа ВКонтакте"
+          title="Группа ВКонтакте"
+          className="ink-vk"
+        >
+          <VkIcon />
         </a>
       </div>
     </div>

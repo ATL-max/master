@@ -1,8 +1,9 @@
 import { useState } from "react";
 
 import { CONTACTS, PRINT_SERVICES } from "@/data/content";
+import { formatMoney } from "@/data/pricing";
 
-import { ArrowRight, Plus, WhatsApp } from "./icons";
+import { ArrowRight, MaxIcon, Plus, WhatsApp } from "./icons";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -18,55 +19,63 @@ export function PrintSection({ onOrder }: { onOrder: (text: string) => void }) {
         <Reveal>
           <SectionHeading
             title="Широкоформатная и УФ-печать"
-            text="Подбираем материалы для улицы и помещений, проверяем макеты и печатаем на своём оборудовании."
+            text="Печатаем на бумаге, плёнке, пластике и майках. Подберём материал и проверим макет перед печатью."
           />
         </Reveal>
         <div className="tariffs">
-          {PRINT_SERVICES.map(
-            ({ id, title, price, priceNote, term, orderDraft, description, specs }) => {
-              const open = expandedId === id;
-              return (
-                <article className="tariff" key={id}>
-                  <div className="tariff-line">
-                    <h3>
-                      <button
-                        type="button"
-                        aria-expanded={open}
-                        aria-controls={`info-${id}`}
-                        onClick={() => setExpandedId(open ? null : id)}
-                      >
-                        <Plus />
-                        {title}
-                      </button>
-                    </h3>
-                    <p className="tariff-material">{priceNote}</p>
-                    <span className="tariff-term">{term}</span>
-                    <strong>{price}</strong>
-                    <a
-                      href="#contact"
-                      onClick={() => onOrder(orderDraft)}
-                      className="press-link"
-                      aria-label={`Заказать расчёт: ${title}`}
+          {PRINT_SERVICES.map((service) => {
+            const { id, title, orderDraft, description, specs } = service;
+            const open = expandedId === id;
+            const hasMinimum = "minimumOrder" in service;
+            const price = hasMinimum ? formatMoney(service.minimumOrder) : service.price;
+            const draft = hasMinimum ? `${orderDraft}\nМинимальный заказ: ${price}` : orderDraft;
+            return (
+              <article className="tariff" key={id}>
+                <div className={hasMinimum ? "tariff-line tariff-by-order" : "tariff-line"}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={`info-${id}`}
+                      onClick={() => setExpandedId(open ? null : id)}
                     >
-                      Заказать расчёт <ArrowRight />
-                    </a>
-                  </div>
-                  <div className="fold" id={`info-${id}`} aria-hidden={!open}>
-                    <div>
-                      <div className="tariff-details">
-                        <p>{description}</p>
-                        <ul>
-                          {specs.map((spec) => (
-                            <li key={spec}>{spec}</li>
-                          ))}
-                        </ul>
-                      </div>
+                      <Plus />
+                      {title}
+                    </button>
+                  </h3>
+                  {hasMinimum ? (
+                    <span className="tariff-minimum">Минимальный заказ</span>
+                  ) : (
+                    <>
+                      <p className="tariff-material">{service.priceNote}</p>
+                      <span className="tariff-term">{service.term}</span>
+                    </>
+                  )}
+                  <strong>{price}</strong>
+                  <a
+                    href="#contact"
+                    onClick={() => onOrder(draft)}
+                    className="press-link"
+                    aria-label={`Заказать расчёт: ${title}`}
+                  >
+                    Заказать расчёт <ArrowRight />
+                  </a>
+                </div>
+                <div className="fold" id={`info-${id}`} aria-hidden={!open}>
+                  <div>
+                    <div className="tariff-details">
+                      <p>{description}</p>
+                      <ul>
+                        {specs.map((spec) => (
+                          <li key={spec}>{spec}</li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
-                </article>
-              );
-            },
-          )}
+                </div>
+              </article>
+            );
+          })}
         </div>
         <div className="print-enquiry">
           <p>Нужен другой формат?</p>
@@ -81,6 +90,14 @@ export function PrintSection({ onOrder }: { onOrder: (text: string) => void }) {
               className="btn btn-line"
             >
               <WhatsApp /> WhatsApp
+            </a>
+            <a
+              href={CONTACTS.maxHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-line"
+            >
+              <MaxIcon /> MAX
             </a>
           </div>
         </div>

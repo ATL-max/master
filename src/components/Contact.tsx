@@ -3,7 +3,20 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CONTACTS } from "@/data/content";
 import { useCopy } from "@/lib/hooks";
 
-import { ArrowRight, ArrowUpRight, Check, Clock, Copy, Mail, Phone, Pin, Send, WhatsApp } from "./icons";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Clock,
+  Copy,
+  Mail,
+  MaxIcon,
+  Phone,
+  Pin,
+  Send,
+  VkIcon,
+  WhatsApp,
+} from "./icons";
 import { Reveal } from "./Reveal";
 
 type ContactProps = { order: { text: string } | null };
@@ -49,6 +62,14 @@ export function Contact({ order }: ContactProps) {
               <WhatsApp />
               WhatsApp
             </a>
+            <a href={CONTACTS.maxHref} target="_blank" rel="noopener noreferrer">
+              <MaxIcon />
+              MAX
+            </a>
+            <a href={CONTACTS.vkHref} target="_blank" rel="noopener noreferrer">
+              <VkIcon />
+              Группа ВКонтакте
+            </a>
           </address>
           <div className="visit-us">
             <a href={CONTACTS.addressMapHref} target="_blank" rel="noopener noreferrer">
@@ -65,6 +86,17 @@ export function Contact({ order }: ContactProps) {
       </div>
     </section>
   );
+}
+
+function buildDraft(form: { name: string; phone: string; contact: string; message: string }) {
+  return [
+    "Заявка с сайта А-Принт",
+    ...(form.name.trim() ? [`Имя: ${form.name.trim()}`] : []),
+    ...(form.phone.trim() ? [`Телефон: ${form.phone.trim()}`] : []),
+    ...(form.contact.trim() ? [`Связь: ${form.contact.trim()}`] : []),
+    "",
+    form.message.trim() || "Хочу обсудить заказ и получить консультацию.",
+  ].join("\n");
 }
 
 function OrderForm({ order }: ContactProps) {
@@ -105,16 +137,7 @@ function OrderForm({ order }: ContactProps) {
       return;
     }
 
-    setSummary(
-      [
-        "Заявка с сайта А-Принт",
-        `Имя: ${form.name.trim()}`,
-        `Телефон: ${form.phone}`,
-        ...(form.contact.trim() ? [`Связь: ${form.contact.trim()}`] : []),
-        "",
-        form.message.trim() || "Хочу обсудить заказ и получить консультацию.",
-      ].join("\n"),
-    );
+    setSummary(buildDraft(form));
     requestAnimationFrame(() => {
       const narrow = window.matchMedia("(max-width: 900px)").matches;
       sheet.current?.scrollIntoView({ block: narrow ? "start" : "nearest" });
@@ -156,7 +179,16 @@ function OrderForm({ order }: ContactProps) {
               rel="noopener noreferrer"
               className="btn btn-primary btn-sm"
             >
-              <WhatsApp /> Отправить в WhatsApp
+              <WhatsApp /> В WhatsApp
+            </a>
+            <a
+              href={CONTACTS.maxHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => copy(summary)}
+              className="btn btn-ink btn-sm"
+            >
+              <MaxIcon /> Отправить в MAX
             </a>
             <a
               href={`${CONTACTS.telegramHref}?text=${draft}`}
@@ -173,6 +205,9 @@ function OrderForm({ order }: ContactProps) {
               <Mail /> На почту
             </a>
           </div>
+          <p className="draft-max-hint">
+            При переходе в MAX текст заявки копируется автоматически — просто вставьте его в чат.
+          </p>
           <button type="button" className="restart-order" onClick={() => edit(true)}>
             Заполнить заново
           </button>
@@ -180,7 +215,7 @@ function OrderForm({ order }: ContactProps) {
       ) : (
         <form noValidate onSubmit={handleSubmit}>
           <h3>Оставить заявку</h3>
-          <p>Подготовьте сообщение для WhatsApp, Telegram или почты.</p>
+          <p>Подготовьте сообщение для WhatsApp, MAX, Telegram или почты.</p>
           <div className="order-fields">
             <div>
               <label htmlFor="field-name">Имя *</label>
@@ -226,7 +261,7 @@ function OrderForm({ order }: ContactProps) {
             </div>
             <div className="col-span-full">
               <label htmlFor="field-contact">
-                Telegram или почта <span>(необязательно)</span>
+                Telegram, MAX или почта <span>(необязательно)</span>
               </label>
               <input
                 id="field-contact"
@@ -261,9 +296,7 @@ function OrderForm({ order }: ContactProps) {
                   aria-invalid={!!errors.consent}
                   aria-describedby={errors.consent ? "error-consent" : undefined}
                 />
-                <span>
-                  Даю <a href="soglasie.html" target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>согласие на обработку персональных данных</a>. С <a href="politika.html" target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>политикой</a> ознакомлен.
-                </span>
+                Согласен на обработку персональных данных для ответа на заявку
               </label>
               {errors.consent && (
                 <p id="error-consent" className="field-error">
@@ -272,9 +305,24 @@ function OrderForm({ order }: ContactProps) {
               )}
             </div>
           </div>
-          <button type="submit" className="btn btn-ink w-full">
-            Подготовить заявку <ArrowRight />
-          </button>
+          <div className="order-submit-group">
+            <button type="submit" className="btn btn-ink w-full">
+              Подготовить заявку <ArrowRight />
+            </button>
+            <a
+              href={CONTACTS.maxHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                if (form.name.trim() || form.phone.trim() || form.contact.trim() || form.message.trim()) {
+                  copy(buildDraft(form));
+                }
+              }}
+              className="btn btn-line w-full"
+            >
+              <MaxIcon /> Отправить в MAX
+            </a>
+          </div>
         </form>
       )}
     </div>

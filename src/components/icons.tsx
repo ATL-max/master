@@ -157,3 +157,22 @@ export function WhatsApp(props: IconProps) {
     </svg>
   );
 }
+
+export function MaxIcon(props: IconProps) {
+  return (
+    <svg {...base(props)} fill="currentColor" stroke="none">
+      <path
+        fillRule="evenodd"
+        d="M12.3 2.3C17.43 2.3 21.6 6.47 21.6 11.6c0 5.13-4.17 9.3-9.3 9.3-1.8 0-3.2-.4-4.4-1-1.8.8-3.5 1.5-4.4.8-.9-.7-.5-2.7-.5-4.9v-4.2C3 6.47 7.17 2.3 12.3 2.3Zm0 4.7a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2Z"
+      />
+    </svg>
+  );
+}
+
+export function VkIcon(props: IconProps) {
+  return (
+    <svg {...base(props)} fill="currentColor" stroke="none">
+      <path d="M13.16 18.5c-6.6 0-10.37-4.53-10.53-12.06h3.31c.11 5.53 2.54 7.87 4.47 8.35V6.44h3.12v4.77c1.91-.2 3.91-2.38 4.58-4.77h3.12c-.52 2.95-2.69 5.13-4.22 6.02 1.53.72 4.01 2.62 4.95 6.04h-3.43c-.74-2.29-2.57-4.07-4.99-4.31v4.31h-.38Z" />
+    </svg>
+  );
+}
